@@ -4,26 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clarissa & Alessandro - Il nostro Matrimonio</title>
-    <script>
-      function copiaTesto() {
-        // Recupera il contenuto del paragrafo
-        const testo = document.getElementById("testoDaCopiare").innerText;
-        const iban = testo
-  .replace("IBAN:", "")
-  .replace("Copy", "")
-  .trim();
 
-        // Lo scrive negli appunti
-        navigator.clipboard
-          .writeText(iban)
-          .then(() => {
-            console.log("Testo copiato negli appunti: ", iban);
-          })
-          .catch((err) => {
-            console.error("Errore durante la copia: ", err);
-          });
-      }
-    </script>
     <style>
       * {
         margin: 0;
@@ -43,6 +24,60 @@
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
+      }
+
+
+      .gift-transfer-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin: 14px auto 8px;
+        padding: 12px 22px;
+        border: 1px solid #9c7c38;
+        border-radius: 2px;
+        background: #9c7c38;
+        color: #fff;
+        font: inherit;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        transition: background .2s ease, transform .2s ease;
+      }
+      .gift-transfer-button:hover { background: #80652f; transform: translateY(-1px); }
+      .sepa-panel {
+        display: none;
+        max-width: 430px;
+        margin: 18px auto;
+        padding: 22px 18px;
+        background: #faf8f3;
+        border: 1px solid #e8e2d5;
+        color: #555;
+        letter-spacing: normal;
+      }
+      .sepa-panel.is-open { display: block; }
+      .sepa-panel h3 {
+        margin: 0 0 8px;
+        color: #80652f;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.55rem;
+        font-weight: 500;
+      }
+      .sepa-panel p { margin: 8px 0; }
+      .sepa-qr { display: block; width: min(230px, 100%); height: auto; margin: 16px auto; }
+      .sepa-hint { font-size: .78rem; line-height: 1.5; }
+      .sepa-copy-button {
+        margin-top: 12px;
+        padding: 8px 15px;
+        border: 1px solid #9c7c38;
+        background: transparent;
+        color: #80652f;
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (max-width: 480px) {
+        #iban-section { padding: 12px 8px; }
+        .gift-transfer-button { width: 100%; }
       }
 
       /* --- Schermata Busta --- */
@@ -1191,27 +1226,24 @@
             <div id="iban-section" class="iban-section">
               <p>
                 La vostra presenza nel giorno del nostro matrimonio è il dono
-                più grande che potessimo desiderare. Se però vi fa piacere
-                accompagnarci anche nei primi passi della nostra vita insieme,
-                potete contribuire ai nostri progetti futuri utilizzando questi
-                riferimenti:
+                più grande che potessimo desiderare. Se desiderate accompagnarci
+                anche nei primi passi della nostra vita insieme, potrete
+                contribuire liberamente ai nostri progetti futuri con un piccolo
+                pensiero.
               </p>
-              <p>Intestatario: Giannaula Alessandro</p>
-              <p id="testoDaCopiare">
-                IBAN: IT63U0326880110052749241800
-                <button onclick="copiaTesto()" id="copy-btn" class="copy-btn" aria-label="Copia IBAN" title="Copia IBAN">
-    <!-- Icona Copia (SVG) -->
-    <svg id="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-    </svg>
-    <!-- Icona Spunta di conferma (nascosta all'inizio) -->
-    <svg id="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4a7c59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-  </button>
-              </p>
-              <p>Causale: Regalo di nozze Clarissa e Alessandro</p>
+              <button type="button" class="gift-transfer-button" id="openSepaTransfer" aria-expanded="false" aria-controls="sepaTransferPanel">
+                Fai un regalo agli sposi
+              </button>
+              <div class="sepa-panel" id="sepaTransferPanel" aria-hidden="true">
+                <h3>Un pensiero per noi</h3>
+                <p>Inquadra questo codice QR con l'app della tua banca per preparare il bonifico.</p>
+                <img class="sepa-qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAGIAQAAAABzOEqLAAAC60lEQVR4nO2byW4EIQxEq6L+/1+uHFw2dG45DCHgaNKaXp7GBhnjpSn88u/rt0ATTTTRRBMHEg8AML6LEChChCgKhABC9cQiqe4lHgAxzjH4UHwoCBQAClQ+sUiq6wmSAEDPigAyz32LXC7VhcQzn3itAgCBhBg2s1yqe4nnfarwGCIRixbSiyyV6l7C85EDzvAZgO2EmvzKOqnuJWI+WOfyjIjiuKbpiT31OIWgXiext62pkKeq16tVRG5pkfYwzCJO7UGA3P/uqccpxAOkF48QI+NB5BQRoCimW99Tj1MIjkAP8JbKdxDGonyMHZ8vIihBECRG4Mfw6uHYQRCoIH1jPQ4gwn9E3iqjQeUdzp48T/bU4xQCkgRlhCFIGl/zEB9BkvbU4xRi+PPIT4njH8OxMAxolVSXExEBqqwEEBS5RXlqMt24tR4HELWfouiYvDa8eXAaa6FU9xIe5yhAuRAVF4Zvr51vx4MfJ3L0K5PLCsQrbtf0xK56nEJUvTanQukpbCixiKWZLJLqcmKUOchXvYPMvFbZzM56HECM9aoGHiN7Vf6kjGRXPc4ilOGF0lQY6RNNDr/3uwuI8h8xHW70ccQhZSJFmb3aVY+jCA87h1O3R+eU2e3+knXxOQAnrJj5dcll2lGf4lqpbidq7Akq0u6KVSws5W+kuoxwf+JU7cDoZJD7GzRtrzbV40CCWf5wU4MdRxSpsmPxH+jxr4nqvxq1KE9Hls/l2yulupeI+gfgwqwHv0LAjM2ntpM99TiFqHAvpuHdf6WpEUhdj1oaD05HO3Zlp2JcV+dLFhDv/sRqE1V1Mzg4HxnfPfU4hXi9H5Wdb1msZZnMSJdsqscpxM/3o2gXztHVXvWPXq8+T3i/S2BekzC/geDEbvfDLSdGP6IPICW6R4udb19O5KucqubESjB2PnEhEb1XkBt34VBdvmSXvlqqC4kafWTjlZMjUydvdZ60//g48Yo/PvQbTTTRRBNNnEd8A0XBfhZZ15PHAAAAAElFTkSuQmCC" alt="QR SEPA per bonifico a Giannaula Alessandro" />
+                <p><strong>Intestatario:</strong> Giannaula Alessandro</p>
+                <p><strong>IBAN:</strong> IT63U0326880110052749241800</p>
+                <p><strong>Causale:</strong> Regalo di nozze Clarissa e Alessandro</p>
+                <p class="sepa-hint">L'importo è libero. Dopo la scansione, controlla i dati nell'app bancaria e conferma il bonifico. La disponibilità della lettura dei QR SEPA dipende dalla banca.</p>
+                <button type="button" class="sepa-copy-button" id="copySepaIban">Copia IBAN</button>
+              </div>
               <p>Grazie di cuore per il vostro affetto.</p>
             </div>
           </div>
@@ -1220,6 +1252,30 @@
     </div>
 
     <script>
+
+      (function () {
+        var openButton = document.getElementById("openSepaTransfer");
+        var panel = document.getElementById("sepaTransferPanel");
+        var copyButton = document.getElementById("copySepaIban");
+        if (openButton && panel) {
+          openButton.addEventListener("click", function () {
+            var isOpen = panel.classList.toggle("is-open");
+            openButton.setAttribute("aria-expanded", String(isOpen));
+            panel.setAttribute("aria-hidden", String(!isOpen));
+            if (isOpen) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        }
+        if (copyButton) {
+          copyButton.addEventListener("click", async function () {
+            try {
+              await navigator.clipboard.writeText("IT63U0326880110052749241800");
+              copyButton.textContent = "IBAN copiato";
+            } catch (error) {
+              copyButton.textContent = "Copia non disponibile: seleziona l'IBAN sopra";
+            }
+          });
+        }
+      })();
       (function () {
         // Numeri WhatsApp con prefisso, senza + né spazi (es. 39320XXXXXXX). Vuoti = WhatsApp chiede il contatto.
         var NUM = { clarissa: "393893446712", alessandro: "393314747424" };
