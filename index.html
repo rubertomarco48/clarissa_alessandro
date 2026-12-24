@@ -1277,8 +1277,9 @@
         }
       })();
       (function () {
+        //numeri di telefono oggetto
         // Numeri WhatsApp con prefisso, senza + né spazi (es. 39320XXXXXXX). Vuoti = WhatsApp chiede il contatto.
-        var NUM = { clarissa: "393893446712", alessandro: "393314747424" };
+        var NUM = { clarissa: "393893446712", alessandro: "393314747424" ,marco: "393772202332" };
         var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
         var env = document.getElementById("openEnvelope"),
           screen = document.getElementById("envelope-screen"),
@@ -1481,7 +1482,7 @@
                 n +
                 ". Purtroppo non potrò partecipare al matrimonio di Clarissa e Alessandro. Grazie di cuore.";
             }
-            wa("alessandro", t);
+            wa("clarissa", t);
           });
       })();
     </script>
