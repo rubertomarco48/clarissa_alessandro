@@ -1486,5 +1486,40 @@
           });
       })();
     </script>
+    <audio id="musica" src="canzone.mp3" loop preload="auto"></audio>
+<button id="btnMusica" type="button" hidden
+  style="position:fixed;right:16px;bottom:16px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1px solid #999;background:#fff;color:#333;font-size:18px;cursor:pointer;">❚❚</button>
+<script>
+  (function () {
+    var musica = document.getElementById("musica");
+    var btn = document.getElementById("btnMusica");
+    var busta = document.getElementById("openEnvelope");
+    var avviata = false;
+
+    function avvia() {
+      if (avviata) return;
+      avviata = true;
+      btn.hidden = false;
+      musica.play().catch(function () {
+        btn.textContent = "♫";
+      });
+    }
+
+    busta.addEventListener("click", avvia);
+    busta.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") avvia();
+    });
+
+    btn.addEventListener("click", function () {
+      if (musica.paused) musica.play();
+      else musica.pause();
+    });
+    musica.addEventListener("play", function () { btn.textContent = "❚❚"; });
+    musica.addEventListener("pause", function () { btn.textContent = "♫"; });
+  })();
+</script>
+<div style="display:flex; flex-direction:column; ">
+  <p style="text-align: center;">Powered by La Bottega SottoSopra</p> 
+</div>
   </body>
 </html>
